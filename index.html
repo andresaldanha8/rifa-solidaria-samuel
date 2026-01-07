@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="Rifa Solidária - Apoie o tratamento do Samuel" />
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api.qrserver.com https://github.com; connect-src 'self' https://api.qrserver.com;" />
+    
+    <title>Rifa Solidária</title>
+    
+    <!-- Performance optimizations -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+    <link rel="preconnect" href="https://api.qrserver.com" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font loading optimized -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    
+    <!-- Custom styles -->
+    <style>
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background-color: #f0f7ff;
+        overscroll-behavior-y: contain;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Mobile optimizations */
+      @media (max-width: 479px) {
+        .xs\:col-span-2 {
+          grid-column: span 2;
+        }
+        .xs\:inline {
+          display: inline;
+        }
+      }
+      
+      /* Safe area support for mobile */
+      .pb-safe-area {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      
+      /* Hardware acceleration */
+      .gpu-accelerated {
+        transform: translateZ(0);
+        will-change: transform;
+      }
+      
+      /* Loading spinner */
+      .loading {
+        opacity: 0;
+        animation: fadeIn 0.3s ease-in-out forwards;
+      }
+      
+      @keyframes fadeIn {
+        to { opacity: 1; }
+      }
+      
+      /* Critical styles inline for performance */
+      .number-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+      }
+      
+      @media (min-width: 480px) {
+        .number-grid {
+          grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+          gap: 8px;
+        }
+      }
+      
+      @media (min-width: 640px) {
+        .number-grid {
+          grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+          gap: 10px;
+        }
+      }
+      
+      @media (min-width: 1024px) {
+        .number-grid {
+          grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+          gap: 12px;
+        }
+      }
+    </style>
+    
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root" class="loading"></div>
+    <script type="module" src="/index.tsx"></script>
+    
+    <!-- Prevent zoom on double-tap for iOS -->
+    <script>
+      document.addEventListener('touchstart', function(e) {
+        if (e.touches.length > 1) {
+          e.preventDefault();
+        }
+      });
+      
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', function(e) {
+        const now = (new Date()).getTime();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, false);
+      
+      // Remove loading class when React loads
+      window.addEventListener('load', () => {
+        document.getElementById('root').classList.remove('loading');
+      });
+    </script>
+</body>
+</html>
